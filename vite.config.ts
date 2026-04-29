@@ -1,10 +1,5 @@
 import { defineConfig } from 'vite';
 
 export default defineConfig({
-    build: {
-
-    },
-
-    optimizeDeps: {
-    }
+    base: '/open_guessr/'
 })
