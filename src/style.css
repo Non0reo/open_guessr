@@ -1,19 +1,7 @@
 :root {
   --text: #6b6375;
-  --text-h: #08060d;
   --bg: #fff;
-  --border: #e5e4e7;
-  --code-bg: #f4f3ec;
-  --accent: #aa3bff;
-  --accent-bg: rgba(170, 59, 255, 0.1);
-  --accent-border: rgba(170, 59, 255, 0.5);
-  --social-bg: rgba(244, 243, 236, 0.5);
-  --shadow:
-    rgba(0, 0, 0, 0.1) 0 10px 15px -3px, rgba(0, 0, 0, 0.05) 0 4px 6px -2px;
-
   --sans: system-ui, 'Segoe UI', Roboto, sans-serif;
-  --heading: system-ui, 'Segoe UI', Roboto, sans-serif;
-  --mono: ui-monospace, Consolas, monospace;
 
   font: 18px/145% var(--sans);
   letter-spacing: 0.18px;
@@ -33,16 +21,7 @@
 @media (prefers-color-scheme: dark) {
   :root {
     --text: #9ca3af;
-    --text-h: #f3f4f6;
     --bg: #16171d;
-    --border: #2e303a;
-    --code-bg: #1f2028;
-    --accent: #c084fc;
-    --accent-bg: rgba(192, 132, 252, 0.15);
-    --accent-border: rgba(192, 132, 252, 0.5);
-    --social-bg: rgba(47, 48, 58, 0.5);
-    --shadow:
-      rgba(0, 0, 0, 0.4) 0 10px 15px -3px, rgba(0, 0, 0, 0.25) 0 4px 6px -2px;
   }
 }
 
@@ -55,20 +34,81 @@ body {
 }
 
 
-#map {
-  position: fixed;
-  bottom: 0;
-  left: 0;
-
-  width: 500px;
-  transition: width 0.5s;
-  aspect-ratio: 1 / 1;
+.actions-container {
+  display: inline;
+  overflow: hidden;
   z-index: 1;
 
-  /* &:not(:hover) {
-    width: 200px;
-  } */
+  margin: 10px;
+  border-radius: 10px;
+  transition: 
+    width 0.5s,
+    box-shadow 0.5s;
+  
+
+  #map {
+    z-index: 1;
+    position: relative;
+    inset: 0;
+    place-self: center;
+
+    /* width: 500px;
+    height: 500px; */
+    width: 100svw;
+    height: 100svh;
+  }
+
+  > button {
+    position: absolute;
+    bottom: 0;
+
+    width: stretch;
+    margin: 1rem;
+    padding: 0.5rem;
+
+    border-radius: 10px;
+    font-size: 1.2rem;
+    font-weight: bold;
+    z-index: 2;
+
+    &.confirm-button {
+      background-color: rgb(163, 203, 104);
+    }
+
+    &.next-game-button {
+      background-color: rgb(86, 136, 210);
+    }
+  }
+
+  &[data-state="in-round"] {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+
+    width: 500px;
+    aspect-ratio: 1 / 1;
+    transition: width 0.5s;
+
+    &:not(:hover) {
+      width: 300px;
+    }
+  }
+
+  &[data-state="after-round"] {
+    position: fixed;
+    inset: 0;
+    place-self: center;
+
+    display: inline;
+    width: 90%;
+    height: 90%;
+    box-shadow: 0 0 0 500px rgba(0 0 0 / 0.5);
+    
+  }
+
 }
+
+
 
 pnx-photo-viewer {
   width: stretch;

@@ -3,32 +3,41 @@
   <head>
     <meta charset="UTF-8" />
     <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
-     integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
-     crossorigin=""/>
-     <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
-     integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
-     crossorigin=""></script>
-     
+    integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
+    crossorigin=""/>
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+    integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
+    crossorigin=""></script>
+    <!-- <script type="application/node" src="https://cdn.jsdelivr.net/npm/@panoramax/web-viewer@5.0.0/build/bundle.cjs"></script> -->
+
+    
+
      
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>exercice_geoguessr</title>
   </head>
   <body>
     <div id="app">
-      <!-- <pnx-photo-viewer
-        class="photo-viewer"
-        endpoint="https://api.panoramax.xyz/api"
-        sequence="5e98c53e-3d2f-47ef-96ff-ad1c568ecb00"
-
-        psv-options="{'picturesNavigation': 'seq'}"
-        keyboard-shortcuts="false"
-
-        OLDpicture="c6f7e5c1-9fd7-4016-8089-e84b779d8cf2"
-        widgets="false"
-      /> -->
       
-      <div id="map"></div>
+      <div class="actions-container" data-state="in-round">
+        <div id="map"></div>
+        <button class="confirm-button">Confirm</button>
+        <button class="next-game-button" hidden>Next Round</button>
+      </div>
+      
     </div>
+
+
+
+    <!-- <script type="importmap">
+      {
+        "imports": {
+          "panoramax": "https://cdn.jsdelivr.net/npm/@panoramax/web-viewer@5.0.0/build/index.js"
+        }
+      }
+    </script>
+    <script type="module" src="https://cdn.jsdelivr.net/npm/@panoramax/web-viewer@5.0.0/build/index.js"></script> -->
+
     <script type="module" src="/src/main.ts"></script>
   </body>
 </html>
